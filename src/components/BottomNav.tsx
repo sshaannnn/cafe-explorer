@@ -7,13 +7,14 @@ import FormatListBulletedIcon from '@mui/icons-material/FormatListBulleted';
 import SearchIcon from '@mui/icons-material/Search';
 import { theme } from '../App';
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
-export const Bottom = () => {
+export const BottomNav = () => {
   const [value, setValue] = React.useState('recents');
-
   const handleChange = (event: React.SyntheticEvent, newValue: string) => {
     setValue(newValue);
   };
+  const navigate = useNavigate();
 
   return (
     <ThemeProvider theme={theme}>
@@ -26,25 +27,34 @@ export const Bottom = () => {
           left: 0,
           width: '100%',
           backgroundColor: '#FFFFFF',
-          boxShadow: value !== 'home' ? '0 -2px 8px rgba(0,0,0,0.08)' : '',
+          boxShadow:
+            value !== 'cafeDetails' ? '0 -2px 8px rgba(0,0,0,0.08)' : '',
           maxWidth: '100%',
         }}
       >
-        <BottomNavigationAction label="Home" value="home" icon={<HomeIcon />} />
+        <BottomNavigationAction
+          label="CafeDetails"
+          value="cafeDetails"
+          icon={<HomeIcon />}
+          onClick={() => navigate('/cafeDetails')}
+        />
         <BottomNavigationAction
           label="Reviews"
           value="reviews"
           icon={<FormatListBulletedIcon />}
+          onClick={() => navigate('/myReviews')}
         />
         <BottomNavigationAction
           label="Search"
-          value="Search"
+          value="search"
           icon={<SearchIcon />}
+          onClick={() => navigate('/search')}
         />
         <BottomNavigationAction
           label="Setting"
           value="setting"
           icon={<SettingsIcon />}
+          onClick={() => navigate('/setting')}
         />
       </BottomNavigation>
     </ThemeProvider>
